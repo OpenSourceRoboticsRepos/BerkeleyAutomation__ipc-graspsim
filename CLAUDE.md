@@ -59,3 +59,10 @@ docker run --rm --name osrr_ipcgrasp --cpus 6 osrr/berkeleyautomation__ipc-grasp
 ```
 
 CPU only (no GPU code); `PYOPENGL_PLATFORM=osmesa` for the Python side, `IPC_bin` runs offline.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/berkeleyautomation__ipc-graspsim:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/berkeleyautomation__ipc-graspsim:demo osrr/berkeleyautomation__ipc-graspsim:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
