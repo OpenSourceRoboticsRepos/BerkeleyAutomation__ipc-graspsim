@@ -115,6 +115,7 @@ IPC being much slower than rigid-body simulators. I did not run the Isaac Gym ba
 ## How to reproduce
 
 ```bash
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/BerkeleyAutomation__ipc-graspsim.git
 cd BerkeleyAutomation__ipc-graspsim
 docker build --progress=plain -t osrr/berkeleyautomation__ipc-graspsim:upstream -f docker/Dockerfile .
 docker build --progress=plain -t osrr/berkeleyautomation__ipc-graspsim:demo -f docker/Dockerfile.demo .
