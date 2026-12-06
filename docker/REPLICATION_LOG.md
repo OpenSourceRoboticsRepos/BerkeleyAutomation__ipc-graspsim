@@ -4,23 +4,23 @@ year: 2022
 repo: BerkeleyAutomation__ipc-graspsim
 url: https://github.com/BerkeleyAutomation/ipc-graspsim
 commit: 7204ae1
-paper: IPC-GraspSim: Reducing the Sim2Real Gap for Parallel-Jaw Grasping with the Incremental Potential Contact Model
+paper: "IPC-GraspSim: Reducing the Sim2Real Gap for Parallel-Jaw Grasping with the Incremental Potential Contact Model"
 languages: C++, Python
 ros: none
 upstream_docker: Dockerfile works (builds IPC_bin; runtime needs ruamel.yaml<0.18 and a /build path fix)
 replication_files: CLAUDE.md, docker/Dockerfile.demo, docker/demo/run_grasps.py
 base_image: ubuntu:20.04 (via upstream docker/Dockerfile -> osrr/berkeleyautomation__ipc-graspsim:upstream)
-gpu_required: no
-data: bundled (data.zip: cube_3cm mesh + 125 physical YuMi grasp trials, YuMi pad meshes)
+gpu_required: "no"
+data: "bundled (data.zip: cube_3cm mesh + 125 physical YuMi grasp trials, YuMi pad meshes)"
 demo: IPC close-and-lift simulation of 8 cube_3cm grasps (headless, ~1.7 min), success test on final frame vs physical trials
 run_command: docker build -t osrr/berkeleyautomation__ipc-graspsim:upstream -f docker/Dockerfile . && docker build -t osrr/berkeleyautomation__ipc-graspsim:demo -f docker/Dockerfile.demo . && docker run --rm --name osrr_ipcgrasp --cpus 6 osrr/berkeleyautomation__ipc-graspsim:demo
 result: success
-result_detail: cube_3cm all 25 grasps simulated (5.6-19 s each, 4m44s total): IPC success 20/25, agrees with physical majority label 21/25 (TP 18 FP 2 FN 2 TN 3); default 8-grasp demo 6/8, RESULT: PASS
+result_detail: "cube_3cm all 25 grasps simulated (5.6-19 s each, 4m44s total): IPC success 20/25, agrees with physical majority label 21/25 (TP 18 FP 2 FN 2 TN 3); default 8-grasp demo 6/8, RESULT: PASS"
 fixes: pin ruamel.yaml<0.18 (autolab_core YamlConfig uses removed yaml.load); symlink /build -> /IPC_sim/build (batch.py dirname('batch.py') bug); bake tools/ + unzipped data.zip into image instead of bind mounts; re-implement stale compare_ipc_phys.check_collision for 5-component output + lift check
 image_size: 7.0 GB
 build_minutes: 57
 work_minutes: 100
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
